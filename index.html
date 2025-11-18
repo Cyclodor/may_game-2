@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Settlement Navigator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <div>
+        <p class="eyebrow">Основано на аналитике из файла «Спэйс.txt»</p>
+        <h1>Space Settlement Navigator</h1>
+        <p>Интерактивный справочник по сценариям колонизации Солнечной системы: от Марса и Венеры до Пояса астероидов и границ гелиосферы.</p>
+      </div>
+      <div class="header__tags">
+        <span>колонии</span>
+        <span>ресурсы</span>
+        <span>логистика</span>
+      </div>
+    </header>
+
+    <nav class="view-nav">
+      <button class="view-nav__btn active" data-view="scenarios">Сценарии</button>
+      <button class="view-nav__btn" data-view="catalog">Справочник</button>
+      <button class="view-nav__btn" data-view="map">Солнечная система</button>
+      <button class="view-nav__btn" data-view="glossary">Глоссарий</button>
+    </nav>
+
+    <section id="view-scenarios" class="view current-view">
+      <div class="layout layout--scenarios">
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <h2>Разделы</h2>
+          <input type="search" id="searchInput" placeholder="Поиск по названию" />
+        </div>
+        <ul id="sectionList" class="sidebar__list"></ul>
+        <div class="sidebar__footer">
+          <button id="randomBtn" class="ghost-btn">Случайный раздел</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="window window--primary">
+          <div class="window__toolbar">
+            <span id="sectionIndex"></span>
+            <div class="toolbar__actions">
+              <button class="ghost-btn" data-dir="prev">← Предыдущий</button>
+              <button class="ghost-btn" data-dir="next">Следующий →</button>
+            </div>
+          </div>
+          <h2 id="sectionTitle"></h2>
+          <p id="sectionIntro" class="intro"></p>
+          <div id="metrics" class="metrics"></div>
+          <div id="scenarioStrategy" class="strategy-profile strategy-profile--scenario"></div>
+          <div id="sectionBody" class="window__body"></div>
+        </section>
+
+        <section class="window window--secondary">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="blocks">Структура данных</button>
+            <button class="tab-btn" data-tab="facts">Ключевые факты</button>
+          </div>
+          <div id="tab-blocks" class="tab-panel"></div>
+          <div id="tab-facts" class="tab-panel hidden"></div>
+        </section>
+      </main>
+    </div>
+    </section>
+
+    <section id="view-catalog" class="view hidden">
+      <div class="catalog">
+        <aside class="catalog__menu">
+          <div class="catalog__header">
+            <h2>Справочник объектов</h2>
+            <input type="search" id="catalogSearch" placeholder="Марс, Венера, Церера..." />
+          </div>
+          <ul id="catalogList" class="catalog__list"></ul>
+        </aside>
+        <div class="catalog__detail" id="catalogDetail">
+          <div class="catalog__hero">
+            <div>
+              <p class="eyebrow" id="catalogCategory"></p>
+              <h2 id="catalogName"></h2>
+              <p id="catalogSummary"></p>
+            </div>
+            <div class="catalog__tags" id="catalogTags"></div>
+          </div>
+          <div id="catalogStats" class="strategy-profile strategy-profile--compact"></div>
+          <div class="catalog__segments">
+            <button class="segment-btn" data-segment="description">Описание</button>
+            <button class="segment-btn" data-segment="strategy">Стратегия</button>
+            <button class="segment-btn" data-segment="logistics">Логистика</button>
+            <button class="segment-btn" data-segment="resources">Ресурсы</button>
+            <button class="segment-btn" data-segment="facts">Факты</button>
+            <button class="segment-btn" data-segment="characteristics">Характеристики</button>
+            <button class="segment-btn" data-segment="external">Внешняя логистика</button>
+          </div>
+          <div class="catalog__body">
+            <article class="info-card info-card--description">
+              <div id="catalogFloat" class="planet-float">
+                <div class="planet-float__sphere">
+                  <div class="planet-float__ring"></div>
+                </div>
+              </div>
+              <h3>Общее описание</h3>
+              <p id="catalogDescription"></p>
+            </article>
+            <article class="info-card">
+              <h3>Характеристики</h3>
+              <ul id="catalogCharacteristics"></ul>
+            </article>
+            <article class="info-card">
+              <h3>Стратегическая ценность</h3>
+              <ul id="catalogStrategy"></ul>
+            </article>
+            <article class="info-card">
+              <h3>Логистика и риски</h3>
+              <ul id="catalogLogistics"></ul>
+            </article>
+            <article class="info-card">
+              <h3>Внешняя логистика</h3>
+              <ul id="catalogExternal"></ul>
+            </article>
+            <article class="info-card">
+              <h3>Ключевые ресурсы</h3>
+              <ul id="catalogResources"></ul>
+            </article>
+            <article class="info-card">
+              <h3>Факты</h3>
+              <ul id="catalogFacts"></ul>
+            </article>
+          </div>
+        </div>
+        <div class="catalog-overlay hidden" id="catalogOverlay">
+          <div class="catalog-overlay__card">
+            <button class="ghost-btn catalog-overlay__back" id="catalogOverlayBack">← Вернуться</button>
+            <h3 id="catalogOverlayTitle"></h3>
+            <div id="catalogOverlayBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-map" class="view hidden">
+      <div class="solar">
+        <aside class="solar__panel">
+          <h2>Солнечная система</h2>
+          <p>Нажмите на объект, чтобы увидеть краткую сводку. Слайдером можно менять масштаб орбит. Кнопка «Перейти» откроет подробности в справочнике.</p>
+          <div class="solar__controls">
+            <label class="solar__zoom">
+              Масштаб орбит
+              <input id="mapZoom" type="range" min="0.5" max="5" step="0.05" value="1" />
+            </label>
+            <button id="mapToggleSpin" class="ghost-btn solar__pause">⏸ Остановить вращение</button>
+            <button id="mapResumeSpin" class="ghost-btn solar__pause" style="display: none;">▶ Возобновить вращение</button>
+            <button id="mapResetSpin" class="ghost-btn solar__pause">↻ Сброс вращения</button>
+          </div>
+          <div class="solar__legend" id="mapLegend"></div>
+          <div class="solar__logger" id="mapLogger">
+            <div class="logger__header">
+              <strong>Лог построения карты</strong>
+              <button id="clearLogger" class="ghost-btn" style="font-size: 11px; padding: 2px 8px;">Очистить</button>
+            </div>
+            <div class="logger__content" id="loggerContent"></div>
+          </div>
+        </aside>
+        <div class="solar__stage">
+          <div class="solar__canvas" id="solarCanvas">
+            <div class="sun-node">Солнце</div>
+          </div>
+          <div class="solar__tooltip hidden" id="mapTooltip">
+            <p class="eyebrow" id="mapCategory"></p>
+            <h3 id="mapName"></h3>
+            <p id="mapSummary"></p>
+            <button id="mapToCatalog" class="ghost-btn">Перейти в справочник</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-glossary" class="view hidden">
+      <div class="glossary">
+        <aside class="glossary__panel">
+          <h2>Глоссарий</h2>
+          <p>Краткие определения ключевых терминов и аббревиатур, которые встречаются в описаниях сценариев и технологий. Используйте поиск, чтобы быстро найти нужное понятие.</p>
+          <input type="search" id="glossarySearch" placeholder="Например: ISRU, орбита Гомана" />
+        </aside>
+        <div class="glossary__list" id="glossaryList"></div>
+      </div>
+    </section>
+
+    <footer class="app__footer">
+      <p>Данные собраны из пользовательского брифа о колонизации планет, ресурсах и логистике дальних миссий.</p>
+      <small>Для просмотра достаточно открыть файл <code>index.html</code> в браузере.</small>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
